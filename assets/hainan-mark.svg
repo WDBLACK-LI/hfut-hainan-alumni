@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <title>海南校友会网站图标：书页、海浪与朝阳</title>
+  <rect x="1" y="1" width="54" height="54" rx="8" fill="#ba2d35"/>
+  <circle cx="36" cy="14" r="4.5" fill="#ffdcac"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 17c8 .4 14 4.2 19 11 4.5-5.1 10.4-8.4 19-9.3v13.2c-7.8.6-13.9 3.8-19 9-5.1-5.2-11.5-9.1-19-10.4z"/>
+    <path d="M28 28v12M10 36c5.8.7 10.2 3 14 5.8m9 1c3.9-2.8 8-4.7 13.6-5.4"/>
+  </g>
+</svg>
