@@ -8,18 +8,27 @@ if (form) {
   const groups = [...document.querySelectorAll('.year-group')];
   const count = document.querySelector('#results-count');
   const empty = document.querySelector('#no-results');
+  const initialYear = new URLSearchParams(location.search).get('year');
+  if ([...year.options].some(o => o.value === initialYear)) year.value = initialYear;
   function filter() {
     const query = search.value.trim().toLocaleLowerCase();
     let visible = 0;
     for (const entry of entries) {
       const matches = (!year.value || entry.dataset.year === year.value)
-        && (!query || entry.textContent.toLocaleLowerCase().includes(query));
+        && (!query || (entry.dataset.year + ' ' + entry.textContent).toLocaleLowerCase().includes(query));
       entry.hidden = !matches;
       if (matches) visible++;
     }
     groups.forEach(group => { group.hidden = !group.querySelector('.archive-entry:not([hidden])'); });
     count.textContent = '共 ' + visible + ' 篇';
     empty.hidden = visible !== 0;
+    const next = new URL(location.href);
+    for (const field of [search,year]) {
+      if (field.value.trim()) next.searchParams.set(field.name, field.value.trim());
+      else next.searchParams.delete(field.name);
+    }
+    if (next.href !== location.href && /^https?:$/.test(next.protocol)) history.replaceState(null, '', next);
+
   }
   form.addEventListener('submit', e => { e.preventDefault(); filter(); });
   form.addEventListener('input', filter);
