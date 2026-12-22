@@ -11,11 +11,11 @@ if (form) {
   const initialYear = new URLSearchParams(location.search).get('year');
   if ([...year.options].some(o => o.value === initialYear)) year.value = initialYear;
   function filter() {
-    const query = search.value.trim().toLocaleLowerCase();
+    const query = search.value.trim().toLocaleLowerCase().replace(/\s+/g,'');
     let visible = 0;
     for (const entry of entries) {
       const matches = (!year.value || entry.dataset.year === year.value)
-        && (!query || (entry.dataset.year + ' ' + entry.textContent).toLocaleLowerCase().includes(query));
+        && (!query || (entry.dataset.year + ' ' + entry.textContent).toLocaleLowerCase().replace(/\s+/g,'').includes(query));
       entry.hidden = !matches;
       if (matches) visible++;
     }
