@@ -48,6 +48,7 @@
 .two{display:grid;grid-template-columns:45% 1fr;gap:5%;align-items:stretch}
 .lead{display:block}
 .lead img{width:100%;aspect-ratio:1376/768;object-fit:cover}
+.lead img.lead-full{height:auto;aspect-ratio:auto;object-fit:contain}
 .lead>div{display:flex;align-items:center;gap:19px;background:var(--chap-tint)}
 .lead time{background:#a6762c;display:flex;align-items:center;flex-direction:column;justify-content:center;font:13px/1.35 Arial,sans-serif;padding:9px 0;color:white;width:84px;flex-shrink:0}
 .lead time b{font-size:29px;line-height:1.15;letter-spacing:.01em}
@@ -297,6 +298,27 @@ button.copy-account:hover{border-color:var(--deep-red)}
 .salon-body p.salon-credit{font:15px/1.8 var(--sans);margin:4px 0;color:var(--quiet)}
 .salon-body p:not(.salon-credit)+p.salon-credit{margin-top:35px;padding-top:20px;border-top:1px solid var(--line)}
 .story-footer{border-top:1px solid var(--line);padding-top:24px;margin-top:25px}
+.reading h1:has(.report-title-part){font-size:clamp(1.45rem,min(7.3vw,max(1.82rem,3.3vw)),2.75rem)}
+.report-title-part{display:inline-block;max-width:100%;text-wrap:balance}
+.report-body .story-photo{margin:26px auto}
+.report-body .report-portrait{max-width:540px}
+.report-body .report-poster{max-width:448px}
+.report-body figcaption{text-align:center;margin-top:9px}
+.report-body blockquote{font:600 clamp(18px,2.1vw,23px)/1.75 var(--serif);color:var(--deep-red);margin:32px 0 22px;text-align:center;text-wrap:balance}
+.report-body .original-post{color:var(--deep-red);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.report-body .report-note{color:var(--quiet);font-size:14px;margin:28px 0 0}
+.report-credits{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--quiet);background:transparent;font-size:15px}
+.report-credits p{display:grid;grid-template-columns:4em 1fr;gap:1em;margin:4px 0;line-height:1.8}
+.report-credits p>span:first-child{color:var(--ink)}
+.report-credits .credit-role{font-size:.94em}
+.report-credits .credit-role>span{display:inline-block;max-width:100%;text-wrap:balance}
+@media(max-width:480px){
+ .report-credits{font-size:14px}
+ .report-credits p{gap:.5em}
+ .report-body>p:first-child{text-wrap:pretty}
+ .reading article:has(.report-body) .story-meta{gap:4px 12px}
+ .report-body .story-photo{margin-block:20px}
+}
 @media(max-width:1100px){
  .quick a{gap:8px}.quick a svg:last-child{display:none}
  .biz-focus{gap:16px}.biz-focus article{display:flex;flex-direction:column}
