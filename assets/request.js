@@ -10,7 +10,17 @@
     box.querySelector('textarea').value=sample;
     box.hidden=false;
     document.getElementById('sample').hidden=true;
-    document.getElementById('join-intro').textContent='复制下面的内容，粘贴到“合工大海南校友会”公众号私信，或直接致电下方联络人。';
+    const intro=document.getElementById('join-intro');
+    const team=key==='football'||key==='badminton';
+    if(team||key==='sport'){
+      const contact=document.createElement('a');
+      contact.href='sports.html#'+(team?key+'-contact':'teams');
+      contact.className='team-fast';
+      contact.textContent=key==='football'?'查看足球队长陈哲的微信二维码':key==='badminton'?'查看羽毛球队长廖殿宝的电话与微信':'查看足球和羽毛球队联络方式';
+      intro.replaceChildren(contact,document.createTextNode('，也可复制下方文字，请公众号转达。'));
+    } else {
+      intro.textContent='复制下方文字，发送到“合工大海南校友会”公众号私信，或直接致电秘书处。';
+    }
   }
   if(Object.prototype.hasOwnProperty.call(companies,key)){
     const name=companies[key];

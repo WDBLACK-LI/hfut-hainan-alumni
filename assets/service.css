@@ -101,3 +101,67 @@ html{scroll-padding-block:16px}
 }
 @media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important}}
 @media print{.org-filter,.message-sample button,.copy-result,.sport-shortcuts,.file-weight{display:none!important}}
+
+/* 两支球队共用同一组联络方式，个人微信与页脚公众号分开。 */
+.team-desk{margin-top:var(--block);scroll-margin-top:20px}
+.captain-pair{display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch;background:var(--sky);border-block:1px solid #c0d5d9}
+.captain-contact{min-width:0;display:flex;align-items:center;gap:clamp(16px,2vw,30px);padding:clamp(18px,2vw,32px);scroll-margin-top:18px}
+.captain-pair .with-phone{border-left:1px solid #b9d1d7}
+.captain-contact.single-captain{margin-top:32px;background:var(--sky);justify-content:space-between}
+.captain-contact :is(h2,h3){display:flex;align-items:center;gap:10px;margin:0;color:var(--ocean);font:700 clamp(20px,1.65vw,25px)/1.5 var(--serif);text-wrap:balance}
+.captain-contact :is(h2,h3) svg{flex:none;color:var(--sea);height:26px;width:26px}
+.captain-info{min-width:0}
+.captain-contact .captain-info p,.team-desk .team-hint{font:400 1rem/1.8 var(--sans);margin:9px 0 0;color:var(--ocean);text-wrap:pretty}
+.captain-contact .go,.team-hint a,.trusted-path a,.affiliation>a{display:inline-flex;align-items:center;min-height:44px;gap:7px;font-weight:600;color:var(--sea)}
+.captain-contact .go{margin-top:4px}
+.captain-code{display:block;flex:0 0 auto;width:clamp(152px,12vw,180px);background:white;outline:1px solid #c4dadc}
+.captain-code img{display:block;width:100%;height:auto;aspect-ratio:1}
+.captain-phone{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin:9px 0 0}
+.captain-phone a{display:inline-flex;align-items:center;gap:8px;font:600 clamp(20px,1.7vw,25px)/1.4 var(--num);color:var(--deep-red);min-height:44px;white-space:nowrap}
+.captain-phone a strong{font-weight:600;font-variant-numeric:tabular-nums}
+.captain-phone span{color:var(--ocean);font-size:15px}
+.captain-phone button.copy-account{margin:0;font-size:15px;padding:6px 13px;border-color:var(--sea);color:var(--sea)}
+.captain-phone button.copy-account:hover{background:var(--sea);color:white}
+.captain-phone .copy-result:empty{display:none}
+.captain-phone .copy-result:not(:empty){display:block;flex-basis:100%;margin-top:5px}
+.team-hint a:hover,.trusted-path a:hover,.affiliation a:hover,.captain-phone a:hover{text-decoration:underline;text-underline-offset:4px}
+.affiliation{margin:1em 0 1.4em;padding:.55em 0 0;border-top:1px solid var(--line);scroll-margin-top:18px}
+.affiliation .outbound,.affiliation>a{font-size:1.06rem;color:var(--deep-red)}
+.affiliation p,.join-msg .wechat-path{font:400 .96rem/1.8 var(--sans);margin:5px 0 0;color:var(--quiet)}
+.affiliation p a,.team-fast{color:var(--sea);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+#wechat{scroll-margin-top:22px}
+.join-msg .wechat-path{margin-top:14px}
+.trusted-path{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;margin:-10px 0 20px;padding-top:8px;border-top:1px solid var(--line)}
+.people li>.phone-channel{align-items:flex-end;display:flex;flex-direction:column;gap:0;flex:0 0 auto}
+.people .phone-channel a{min-height:44px}
+.people .phone-channel span{margin:-3px 0 7px;color:var(--sea);line-height:1.4}
+.colophon .qr-link .scan-tip{font-size:13px;color:#d6e7e8}
+.colophon .qr-link img{width:132px;max-width:100%}
+@media(max-width:1080px) and (min-width:881px){
+ .captain-pair{grid-template-columns:1.2fr 1fr}
+ .captain-pair .captain-contact{padding-inline:18px;gap:16px}
+ .captain-phone button.copy-account{margin-top:3px}
+}
+@media(max-width:880px){
+ .captain-pair{grid-template-columns:1fr}
+ .captain-contact{justify-content:space-between}
+ .captain-pair .with-phone{border-left:none;border-top:1px solid #b9d1d7}
+ .captain-code{width:162px}
+ .trusted-path{margin-top:4px}
+}
+@media(max-width:560px){
+ .captain-contact.with-code{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:13px}
+ .captain-code{width:min(192px,100%);justify-self:center}
+ .captain-phone{column-gap:12px}
+ .captain-contact .captain-info p,.team-desk .team-hint{font-size:1rem}
+ .team-hint a{min-height:36px}
+ .trusted-path{display:grid}
+ .colophon .qr-link img{width:120px}
+ .captain-contact.single-captain{margin-top:20px}
+}
+@media(max-width:360px){
+ .captain-contact{padding-inline:14px}
+ .colophon .qr-link img{width:108px}
+}
+@media print{.captain-contact{break-inside:avoid}.captain-phone button{display:none}}
+
